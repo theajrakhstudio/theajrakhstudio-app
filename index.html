@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Ajrakh Studio" />
-<meta name="description" content="THE AJRAKH STUDIO — Ajrakh Natural Dye, Neptol, Bandhani, Tie & Dye aur Velvet suits. Designs price ke saath, order WhatsApp par." />
+<meta name="description" content="THE AJRAKH STUDIO — Ajrakh Natural Dye, Neptol, Bandhani, Tie & Dye aur Velvet suits. Designs price ke saath, order WhatsApp ya website par." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236e1423'/%3E%3Cpath d='M50 14 L82 50 L50 86 L18 50 Z' fill='none' stroke='%23d9a441' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fbf3e4'/%3E%3C/svg%3E" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%236e1423'/%3E%3Cpath d='M50 14 L82 50 L50 86 L18 50 Z' fill='none' stroke='%23d9a441' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fbf3e4'/%3E%3C/svg%3E" />
 <title>THE AJRAKH STUDIO — Shopping App</title>
@@ -207,6 +207,17 @@ nav.bottom .row{position:relative;display:grid;grid-template-columns:repeat(4,1f
 .hold-fill{position:absolute;top:0;bottom:0;left:0;width:0;background:#157a3c;transition:width .45s cubic-bezier(.2,.8,.25,1)}
 .hold-label{position:relative;display:flex;align-items:center;justify-content:center;gap:10px}
 .hold-hint{text-align:center;font-size:12.5px;color:var(--dim);font-weight:600;margin-top:10px}
+.sheet .choose{font-size:15px;font-weight:800;color:var(--accent);margin:0 0 12px;text-align:center}
+.site-btn{position:relative;display:block;width:100%;overflow:hidden;border-radius:999px;background:var(--accent);color:var(--on-accent);padding:17px;font-size:16.5px;font-weight:800;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(110,20,35,.38);margin-top:12px;outline:2px solid var(--gold);outline-offset:-2px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s}
+.site-btn:active{transform:scale(.985)}
+.site-btn .hold-fill{background:#4a0d18}
+.card-order{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;margin-top:12px}
+.card-order a{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;border-radius:999px;padding:11px 6px;font-size:13px;font-weight:800;text-decoration:none;transition:transform .15s}
+.card-order a:active{transform:scale(.96)}
+.card-order .co-wa{background:var(--wa);color:#fff;box-shadow:0 8px 18px rgba(31,170,85,.32)}
+.card-order .co-site{background:var(--accent);color:var(--on-accent);box-shadow:0 8px 18px rgba(110,20,35,.3);outline:1.5px solid var(--gold);outline-offset:-1.5px}
+.order-choices{display:grid;gap:12px;margin-top:18px}
+@media(min-width:560px){.order-choices{grid-template-columns:1fr 1fr}.order-choices .site-btn{margin-top:0}}
 .sheet .cancel{width:100%;padding:13px;font-size:14.5px;font-weight:800;color:var(--accent);border-radius:999px;margin-top:4px}
 footer{margin-top:44px;text-align:center;color:var(--dim);font-size:13.5px;line-height:1.7}
 footer a{color:var(--indigo);font-weight:700}
@@ -230,7 +241,7 @@ footer a{color:var(--indigo);font-weight:700}
     <div class="ajrakh-band" style="height:10px;border-radius:999px;margin-bottom:18px" aria-hidden="true"></div>
     THE AJRAKH STUDIO · Premium Indian Ethnic Fashion<br/>
     Order WhatsApp par: <a href="https://wa.me/919909192928" target="_top">99091 92928</a> ·
-    Website: <a href="https://theajrakhstudio.com" target="_blank" rel="noopener">theajrakhstudio.com</a><br/>
+    Website: <a href="https://theajrakhstudio.com" target="_top">theajrakhstudio.com</a><br/>
     <span id="asof"></span>
   </footer>
 </div>
@@ -264,12 +275,14 @@ function inr(v){return "₹" + Number(v).toLocaleString("en-IN");}
 function imgUrl(p,w){ if(!p.img) return ""; return p.img + (p.img.indexOf("?")>-1 ? "&" : "?") + "width=" + w; }
 function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function waLink(msg){ return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg); }
+/* Har design ka asli website product page — handle website se liya gaya hai */
+function productUrl(p){ return "https://theajrakhstudio.com/products/" + p.handle; }
 function orderMessage(p,qty){
   return "Hello THE AJRAKH STUDIO, mujhe ye design pasand aaya hai.\n\nDesign: " + p.title +
     (p.sku ? "\nDesign Code: " + p.sku : "") +
     "\nCollection: " + p.catLabel +
     "\nPrice: " + inr(p.price) + (qty>1 ? " x " + qty + " piece = " + inr(p.price*qty) : " (1 piece)") +
-    "\nWebsite: https://theajrakhstudio.com/products/" + p.handle +
+    "\nWebsite: " + productUrl(p) +
     "\n\nOrder ki details bata dijiye.";
 }
 
@@ -339,7 +352,19 @@ function toggleHeart(id, btn){
 }
 
 /* ---------- cards ---------- */
-function cardHTML(p, index){
+function cardOrderHTML(p){
+  var msg = p.available ? orderMessage(p, 1)
+    : "Hello THE AJRAKH STUDIO, ye design sold out dikh raha hai. Kya ye dobara milega?\n\nDesign: " + p.title +
+      (p.sku ? "\nDesign Code: " + p.sku : "") + "\nPrice: " + inr(p.price) +
+      "\nWebsite: " + productUrl(p);
+  return '<div class="card-order">' +
+    '<a class="co-wa" href="'+esc(waLink(msg))+'" target="_top" aria-label="'+esc(p.title)+' WhatsApp par order karo">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>WhatsApp Order</a>' +
+    '<a class="co-site" href="'+esc(productUrl(p))+'" target="_top" aria-label="'+esc(p.title)+' website par order karo">' +
+      '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>Website Order</a>' +
+  '</div>';
+}
+function cardHTML(p, index, showOrder){
   var anim = index < 12 ? ' card-in" style="animation-delay:' + (index*55) + 'ms' : '';
   return '<article class="card design-card' + anim + (p.available ? '' : ' soldout') + '" data-card="'+p.id+'">' +
     '<div class="ph" data-open="'+p.id+'" role="button" tabindex="0" aria-label="'+esc(p.title)+' dekho">' +
@@ -354,10 +379,11 @@ function cardHTML(p, index){
       '<div class="price-row"><span class="price">'+inr(p.price)+'</span>' +
       (p.compare > p.price ? '<span class="compare">'+inr(p.compare)+'</span>' : '') + '</div>' +
       (p.sku ? '<div class="code">Code: '+esc(p.sku)+'</div>' : '') +
+      (showOrder ? cardOrderHTML(p) : '') +
     '</div></article>';
 }
-function gridHTML(list, offset){
-  return '<div class="grid">' + list.map(function(p,i){ return cardHTML(p, (offset||0)+i); }).join("") + '</div>';
+function gridHTML(list, offset, showOrder){
+  return '<div class="grid">' + list.map(function(p,i){ return cardHTML(p, (offset||0)+i, showOrder); }).join("") + '</div>';
 }
 
 /* tilt (pointer devices) */
@@ -423,9 +449,9 @@ function stepsHTML(){
     '<h2 class="font-display">Order karna asaan hai</h2><ol>' +
     '<li><span class="step-n">1</span><span>Design pasand karo — photo par tap karne se bada design aur details khulengi.</span></li>' +
     '<li><span class="step-n">2</span><span>Kitne piece chahiye, wo chuno. Price apne aap jud jayegi.</span></li>' +
-    '<li><span class="step-n">3</span><span>WhatsApp wale button par tap karo — WhatsApp par ready message chala jayega.</span></li>' +
+    '<li><span class="step-n">3</span><span>Order button dabao — 2 option aayenge: <b>WhatsApp</b> (ready message chala jayega) ya <b>Website</b> (wahi design website par khul jayega). Jo pasand ho, chuno.</span></li>' +
     '</ol>' +
-    '<a href="https://theajrakhstudio.com" target="_blank" rel="noopener">Poori website dekho ' +
+    '<a href="https://theajrakhstudio.com" target="_top">Poori website dekho ' +
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></section>';
 }
 function homeHTML(){
@@ -437,7 +463,7 @@ function homeHTML(){
     '<div class="shade"></div><div class="copy">' +
     '<div class="brand-kicker">THE AJRAKH STUDIO</div>' +
     '<h1 class="font-display">Ajrakh Natural Dye</h1>' +
-    '<p>Hand block print Modal Silk suits — dher saari designs, price ke saath. Pasand aaye to WhatsApp par order karo.</p>' +
+    '<p>Hand block print Modal Silk suits — dher saari designs, price ke saath. Pasand aaye to WhatsApp ya website, jahan chaaho order karo.</p>' +
     '<span class="cta">Designs Dekho <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>' +
     '</div></button>';
   html += '<section class="block" aria-label="Collections"><div class="sec-head"><h2 class="font-display">Collections</h2>' +
@@ -491,28 +517,36 @@ function designsHTML(){
 function wishlistHTML(){
   var list = state.wishlist.map(byId).filter(Boolean);
   var html = '<div class="page-in"><h1 class="font-display" style="font-size:30px;margin:18px 0 4px">Meri Wishlist</h1>' +
-    '<p class="sec-sub">Dil wale designs yahan rahenge — isi phone par save hote hain.</p>';
+    '<p class="sec-sub">Dil wale designs yahan rahenge — isi phone par save hote hain. Har design ke neeche dono option hain: WhatsApp ya Website.</p>';
   if(list.length === 0){
     html += '<div class="empty"><div class="font-display">Wishlist khaali hai</div>' +
       'Designs par dil wala button dabao, pasand yahan aa jayegi.<br/><button class="load-more" data-goto-cat="all">Designs Dekho</button></div>';
   } else {
-    html += gridHTML(list, 0);
+    html += gridHTML(list, 0, true);
     var msg = "Hello THE AJRAKH STUDIO, mujhe ye designs pasand aaye hain:\n\n" + list.map(function(p,i){
-      return (i+1) + ". " + p.title + (p.sku ? " (Code: " + p.sku + ")" : "") + " — " + inr(p.price);
+      return (i+1) + ". " + p.title + (p.sku ? " (Code: " + p.sku + ")" : "") + " — " + inr(p.price) + "\n" + productUrl(p);
     }).join("\n") + "\n\nInke baare mein details bata dijiye.";
-    html += '<a class="load-more" style="display:block;text-align:center;text-decoration:none;max-width:420px" href="'+esc(waLink(msg))+'" target="_top">Wishlist WhatsApp Par Bhejo</a>';
+    html += '<a class="load-more" style="display:block;text-align:center;text-decoration:none;max-width:420px" href="'+esc(waLink(msg))+'" target="_top">Saari Wishlist WhatsApp Par Bhejo</a>';
   }
   return html + '</div>';
 }
 function orderHTML(){
   return '<div class="page-in"><h1 class="font-display" style="font-size:30px;margin:18px 0 4px">Order</h1>' +
-    '<p class="sec-sub">Order seedha WhatsApp par hota hai — koi form nahi bharna.</p>' +
+    '<p class="sec-sub">Order do tareeke se — WhatsApp par ya seedha website par. Design chunte hi dono option milenge.</p>' +
     stepsHTML() +
+    '<div class="order-choices">' +
+      '<a class="hold-btn" href="https://wa.me/919909192928?text=Hello%20THE%20AJRAKH%20STUDIO%2C%20mujhe%20order%20karna%20hai." target="_top" aria-label="WhatsApp par order karo"><span class="hold-label">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>' +
+        'WhatsApp Par Order Karo</span></a>' +
+      '<a class="site-btn" href="https://theajrakhstudio.com" target="_top" aria-label="Website par order karo"><span class="hold-label">' +
+        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>' +
+        'Website Par Order Karo</span></a>' +
+    '</div>' +
     '<section class="block" style="background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:24px">' +
     '<h2 class="font-display" style="margin:0 0 10px;font-size:23px">Phone par app jaisa rakho</h2>' +
     '<p style="margin:0;line-height:1.65;color:var(--dim);font-size:15px">Is page ka link browser mein kholo, phir menu se <b style="color:var(--text)">“Add to Home Screen”</b> chuno. Home screen par THE AJRAKH STUDIO ka icon ban jayega — tap karte hi app khulega.</p>' +
     '<p style="margin:14px 0 0;line-height:1.65;font-size:15px">WhatsApp: <a href="https://wa.me/919909192928" target="_top" style="color:var(--indigo);font-weight:800">99091 92928</a><br/>' +
-    'Website: <a href="https://theajrakhstudio.com" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:800">theajrakhstudio.com</a></p></section></div>';
+    'Website: <a href="https://theajrakhstudio.com" target="_top" style="color:var(--indigo);font-weight:800">theajrakhstudio.com</a></p></section></div>';
 }
 function skeletonHTML(){
   var cards = "";
@@ -667,14 +701,14 @@ function renderDetail(){
       '<div class="details-card"><h3 class="font-display">Design ki details</h3><ul>' +
         details.map(function(d){ return '<li>'+esc(d)+'</li>'; }).join("") +
       '</ul></div>' +
-      '<a class="site-link" href="https://theajrakhstudio.com/products/'+esc(p.handle)+'" target="_blank" rel="noopener">Ye design website par dekho ' +
+      '<a class="site-link" href="'+esc(productUrl(p))+'" target="_top">Ye design website par dekho ' +
       '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a>' +
     '</div>' +
     '<div class="detail-bar"><div class="row">' +
       '<div><div class="p" id="barPrice">'+priceRollHTML(p.price*state.qty)+'</div><div class="q">'+state.qty+' piece</div></div>' +
       '<button class="order-btn" id="openSheet">' +
         '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>' +
-        (p.available ? "Order Karein" : "WhatsApp Par Poochho") + '</button>' +
+        (p.available ? "Order Karein" : "Poochho / Dekho") + '</button>' +
     '</div></div>' +
   '</div>' + (state.sheet ? sheetHTML(p) : '');
 
@@ -702,8 +736,8 @@ function sheetHTML(p){
   var msg = p.available ? orderMessage(p, state.qty)
     : "Hello THE AJRAKH STUDIO, ye design sold out dikh raha hai. Kya ye dobara milega?\n\nDesign: " + p.title +
       (p.sku ? "\nDesign Code: " + p.sku : "") + "\nPrice: " + inr(p.price) +
-      "\nWebsite: https://theajrakhstudio.com/products/" + p.handle;
-  return '<div class="sheet-wrap" role="dialog" aria-modal="true" aria-label="Order confirm karo">' +
+      "\nWebsite: " + productUrl(p);
+  return '<div class="sheet-wrap" role="dialog" aria-modal="true" aria-label="Order kahan karna hai, chuno">' +
     '<button class="sheet-backdrop fade-in" id="sheetBackdrop" aria-label="Band karo"></button>' +
     '<div class="sheet sheet-in"><div class="grab" aria-hidden="true"></div>' +
       '<div class="prod">' +
@@ -713,13 +747,20 @@ function sheetHTML(p){
         '<div class="total" id="sheetTotal">'+priceRollHTML(p.price*state.qty)+'</div></div>' +
       '</div>' +
       '<div class="ajrakh-band band" aria-hidden="true"></div>' +
+      '<p class="choose">Order kahan karna hai?</p>' +
       '<a class="hold-btn" id="holdBtn" href="'+esc(waLink(msg))+'" target="_top" aria-label="Tap karo, WhatsApp par order jayega">' +
         '<span class="hold-fill" id="holdFill"></span>' +
         '<span class="hold-label" id="holdLabel">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg>' +
           (p.available ? "WhatsApp Par Order Karo" : "WhatsApp Par Poochho") +
         '</span></a>' +
-      '<p class="hold-hint" id="holdHint">Tap karo, order WhatsApp par jayega</p>' +
+      '<a class="site-btn" id="siteBtn" href="'+esc(productUrl(p))+'" target="_top" aria-label="Tap karo, yehi design website par khulega">' +
+        '<span class="hold-fill" id="siteFill"></span>' +
+        '<span class="hold-label" id="siteLabel">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>' +
+          (p.available ? "Website Par Order Karo" : "Website Par Dekho") +
+        '</span></a>' +
+      '<p class="hold-hint" id="holdHint">Ek tap mein khulega — WhatsApp par ready message, website par yehi design</p>' +
       '<button class="cancel" id="sheetCancel">Abhi nahi, wapas jao</button>' +
     '</div></div>';
 }
@@ -731,17 +772,24 @@ function bindSheet(p){
   var bd = document.getElementById("sheetBackdrop"), cancel = document.getElementById("sheetCancel");
   if(bd) bd.addEventListener("click", close);
   if(cancel) cancel.addEventListener("click", close);
+  /* Simple tap: anchor href (target=_top) opens WhatsApp / the website
+     product page immediately. No hold, no timer, no window.open — iOS
+     Safari / in-app browsers block popups opened after a delay, which is
+     why press-and-hold never opened. The click handlers only play the
+     fill animation; they must NOT preventDefault, so the link fires on
+     the same tap. */
+  var check = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="check-draw" d="M4 12.5 9.5 18 20 6.5"/></svg> ';
   var btn = document.getElementById("holdBtn"), fill = document.getElementById("holdFill"),
       label = document.getElementById("holdLabel");
-  if(!btn) return;
-  /* Simple tap: anchor href (wa.me, target=_top) opens WhatsApp immediately.
-     No hold, no timer, no window.open — iOS Safari / in-app browsers block
-     popups opened after a delay, which is why press-and-hold never opened.
-     The click handler only plays the fill animation; it must NOT
-     preventDefault, so the link fires on the same tap. */
-  btn.addEventListener("click", function(){
+  if(btn) btn.addEventListener("click", function(){
     if(fill) fill.style.width = "100%";
-    if(label) label.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="check-draw" d="M4 12.5 9.5 18 20 6.5"/></svg> Ho gaya! WhatsApp khul raha hai\u2026';
+    if(label) label.innerHTML = check + 'Ho gaya! WhatsApp khul raha hai\u2026';
+  });
+  var siteBtn = document.getElementById("siteBtn"), siteFill = document.getElementById("siteFill"),
+      siteLabel = document.getElementById("siteLabel");
+  if(siteBtn) siteBtn.addEventListener("click", function(){
+    if(siteFill) siteFill.style.width = "100%";
+    if(siteLabel) siteLabel.innerHTML = check + 'Ho gaya! Website khul rahi hai\u2026';
   });
 }
 document.addEventListener("keydown", function(e){
